@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eee8df">
+  <title>SMM Lead Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">LEAD INTELLIGENCE</div>
+        <div class="brand">SMM <span>LEAD FINDER</span></div>
+      </div>
+      <div class="status"><i></i> СИСТЕМА</div>
+    </header>
+
+    <main>
+      <section class="page active" id="page-leads">
+        <div class="hero">
+          <div class="hero-kicker">ВАШ ЦЕНТР ПОИСКА КЛИЕНТОВ</div>
+          <h1>Находите<br><em>своих</em> клиентов.</h1>
+          <p>Подходящие запросы из доступных источников — в одном месте.</p>
+          <div class="hero-bottom"><span>МИНСК · TELEGRAM</span><span class="hero-mark">SLF / 01</span></div>
+        </div>
+        <div class="section-heading">
+          <div><div class="eyebrow">МОНИТОРИНГ</div><h2>Заявки</h2></div>
+          <button class="filter-button" id="filterButton" aria-label="Фильтр">ФИЛЬТР <span>＋</span></button>
+        </div>
+        <div class="stats">
+          <div class="stat-card"><span>НАЙДЕНО</span><strong id="totalCount">0</strong><small>всего заявок</small></div>
+          <div class="stat-card"><span>НОВЫЕ</span><strong id="newCount">0</strong><small>не просмотрено</small></div>
+          <div class="stat-card"><span>СОХРАНЕНО</span><strong id="savedCount">0</strong><small>избранное</small></div>
+        </div>
+        <div class="filter-row">
+          <button class="chip selected" data-filter="all">Все</button>
+          <button class="chip" data-filter="smm">SMM</button>
+          <button class="chip" data-filter="design">Дизайн</button>
+          <button class="chip" data-filter="social">Соцсети</button>
+        </div>
+        <div class="empty-state">
+          <div class="empty-icon">⌕</div>
+          <div class="empty-title">Пока нет заявок</div>
+          <p>Когда сборщик найдёт подходящие запросы, они появятся здесь. Мы не показываем вымышленные объявления.</p>
+          <span class="empty-note">ОЖИДАНИЕ ПОДКЛЮЧЕНИЯ ИСТОЧНИКОВ</span>
+        </div>
+      </section>
+
+      <section class="page" id="page-favorites">
+        <div class="page-intro"><div class="eyebrow">ВАША ПОДБОРКА</div><h1>Избранное<span>.</span></h1><p>Здесь будут заявки, которые вы сохранили.</p></div>
+        <div class="empty-state compact"><div class="empty-icon">☆</div><div class="empty-title">Пока пусто</div><p>Сохраняйте интересные заявки, чтобы быстро вернуться к ним.</p></div>
+      </section>
+
+      <section class="page" id="page-analytics">
+        <div class="page-intro"><div class="eyebrow">РЕЗУЛЬТАТЫ ПОИСКА</div><h1>Аналитика<span>.</span></h1><p>Статистика появится после подключения источников и начала сбора заявок.</p></div>
+        <div class="analytics-panel"><div class="eyebrow">ЗАЯВКИ ПО ДНЯМ</div><div class="chart-placeholder"><span>ДАННЫХ ПОКА НЕТ</span><div class="chart-lines"></div></div></div>
+        <div class="stats"><div class="stat-card"><span>ЗА СЕГОДНЯ</span><strong>0</strong><small>новых запросов</small></div><div class="stat-card"><span>ЗА НЕДЕЛЮ</span><strong>0</strong><small>новых запросов</small></div></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-intro"><div class="eyebrow">ПЕРСОНАЛИЗАЦИЯ ПОИСКА</div><h1>Настройки<span>.</span></h1><p>Начальные параметры поиска. Позже подключим их к сборщику.</p></div>
+        <div class="settings-card">
+          <label for="city">ГОРОД</label><input id="city" value="Минск" autocomplete="off">
+          <div class="setting-divider"></div>
+          <label>УСЛУГИ</label>
+          <div class="toggle-list">
+            <label class="toggle"><span>SMM-продвижение</span><input type="checkbox" checked><i></i></label>
+            <label class="toggle"><span>Графический дизайн</span><input type="checkbox" checked><i></i></label>
+            <label class="toggle"><span>Оформление соцсетей</span><input type="checkbox" checked><i></i></label>
+            <label class="toggle"><span>Ведение сообществ ВКонтакте</span><input type="checkbox" checked><i></i></label>
+          </div>
+          <div class="setting-divider"></div>
+          <label>НИША</label>
+          <div class="select-like">Без уточнения <span>⌄</span></div>
+          <div class="setting-divider"></div>
+          <label>ИСТОЧНИКИ</label>
+          <div class="source-line"><span class="telegram-dot">➤</span><span>Telegram</span><b>ВЫБРАН</b></div>
+        </div>
+        <div class="notice">Настройки интерфейса пока демонстрационные и ещё не влияют на сбор данных.</div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-page="leads"><span class="nav-icon">▤</span><small>Заявки</small></button>
+      <button class="nav-item" data-page="favorites"><span class="nav-icon">☆</span><small>Избранное</small></button>
+      <button class="nav-item" data-page="analytics"><span class="nav-icon">▥</span><small>Аналитика</small></button>
+      <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><small>Настройки</small></button>
+    </nav>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
